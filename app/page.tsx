@@ -1,22 +1,15 @@
-import { Button } from "@/components/ui/Button";
-import { Divider } from "@/components/Divider";
+import { Nav } from "@/components/Nav";
 
 export default function Page() {
   return (
-    <main className="mx-auto max-w-[1100px] px-6 py-24">
-      <h1 className="font-display text-ink text-3xl font-semibold">
-        Primitives smoke test
-      </h1>
-      <div className="mt-6 flex gap-3">
-        <Button href="#connect" variant="primary">
-          Primary
-        </Button>
-        <Button href="mailto:test@example.com" variant="ghost">
-          Ghost
-        </Button>
-      </div>
-      <Divider />
-      <p className="font-body text-body">Below the divider.</p>
-    </main>
+    <>
+      <Nav />
+      <main id="top" className="mx-auto max-w-[1100px] px-6 py-24">
+        <h1 className="font-display text-ink text-4xl">Nav smoke test</h1>
+        <p className="text-body mt-4">Resize the window — nav hides under 768px.</p>
+        <div style={{ height: 1200 }} />
+        <p id="connect" className="text-terracotta">Connect anchor target.</p>
+      </main>
+    </>
   );
 }
