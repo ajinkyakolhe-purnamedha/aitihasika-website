@@ -2,8 +2,8 @@
 // Edit copy here — never inline strings in components.
 
 export const PLACEHOLDER = {
-  calendly: "#calendly-placeholder",
-  email: "ajinkya@aitihasika.com",
+  calendly: "mailto:ajinkya.kolhe@purnamedha.ai?subject=AItihasika%20%E2%80%94%20intro",
+  email: "ajinkya.kolhe@purnamedha.ai",
 };
 
 export const nav = {
