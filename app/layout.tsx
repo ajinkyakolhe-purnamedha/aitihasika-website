@@ -25,9 +25,25 @@ const devanagari = Noto_Serif_Devanagari({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://aitihasika.com"),
   title: "AItihasika — Step into history. Talk to it. Learn from it.",
   description:
     "AI mentors and immersive scenes, built for UPSC aspirants. EdTech 3.0 — replacing passive video lectures with adventure-first learning.",
+  openGraph: {
+    title: "AItihasika — Step into history. Talk to it. Learn from it.",
+    description:
+      "AI mentors and immersive scenes, built for UPSC aspirants. EdTech 3.0 — replacing passive video lectures with adventure-first learning.",
+    url: "https://aitihasika.com",
+    siteName: "AItihasika",
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AItihasika — Step into history. Talk to it. Learn from it.",
+    description:
+      "AI mentors and immersive scenes, built for UPSC aspirants. EdTech 3.0 — replacing passive video lectures with adventure-first learning.",
+  },
 };
 
 export default function RootLayout({
