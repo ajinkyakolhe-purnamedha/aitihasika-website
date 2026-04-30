@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# aitihasika.com
 
-## Getting Started
+Public landing page for AItihasika — AI-native EdTech for India, starting with UPSC History.
 
-First, run the development server:
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Edit copy
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All copy lives in `content/landing.ts` as typed constants. Edit there — never inline strings in components.
 
-## Learn More
+Two placeholders to swap before launch:
 
-To learn more about Next.js, take a look at the following resources:
+| Placeholder | File | Value to set |
+|---|---|---|
+| Calendly URL | `content/landing.ts` → `PLACEHOLDER.calendly` | Real Calendly link |
+| Email | `content/landing.ts` → `PLACEHOLDER.email` | Real founder email |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Swap the §3 scene image
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The hero scene image lives at `public/art/pataliputra-scene.webp`. To replace:
 
-## Deploy on Vercel
+```bash
+cwebp -q 85 -resize 1600 0 path/to/source.png -o public/art/pataliputra-scene.webp
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Update the alt text + caption in `content/landing.ts` → `productGlimpse.scene`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploy
+
+```bash
+pnpm build         # local sanity check
+```
+
+Push to GitHub. Import the repo in Vercel. Add custom domain `aitihasika.com` in Vercel → Domains. Update DNS A/CNAME records per Vercel's instructions.
+
+## Stack
+
+- Next.js 16 (App Router) · TypeScript
+- Tailwind CSS v4 (CSS-first @theme tokens)
+- next/font/google: Fraunces, Inter, Noto Serif Devanagari
+- Hosted on Vercel
+
+## Spec + plan
+
+See `docs/superpowers/specs/2026-04-27-aitihasika-website-design.md` for the full design spec.
+See `docs/superpowers/plans/2026-04-27-aitihasika-website.md` for the implementation plan.
