@@ -2,6 +2,7 @@ import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
 import { WhyNow } from "@/components/WhyNow";
 import { ProductGlimpse } from "@/components/ProductGlimpse";
+import { Founders } from "@/components/Founders";
 import { Divider } from "@/components/Divider";
 
 export default function Page() {
@@ -12,6 +13,8 @@ export default function Page() {
       <WhyNow />
       <Divider />
       <ProductGlimpse />
+      <Divider />
+      <Founders />
     </>
   );
 }
